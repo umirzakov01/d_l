@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Rotating Love Heart</title>
+<style>
+  body {
+    margin: 0;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+
+  #heart-wrapper {
+    animation: rotateHeart 12s linear infinite;
+  }
+
+  @keyframes rotateHeart {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .word {
+    position: absolute;
+    color: #ea80b0;
+    font-size: 16px;
+    white-space: nowrap;
+    text-shadow: 0 0 10px #fff;
+    transform-origin: center;
+  }
+</style>
+</head>
+<body>
+
+<div id="heart-wrapper" id="ui"></div>
+
+<script>
+  const text = "Diana, I love you";
+  const wrapper = document.getElementById("heart-wrapper");
+
+  // Heart parametric equation
+  function heart(t) {
+    const x = 16 * Math.pow(Math.sin(t), 3);
+    const y =
+      13 * Math.cos(t) -
+      5 * Math.cos(2 * t) -
+      2 * Math.cos(3 * t) -
+      Math.cos(4 * t);
+    return { x, y };
+  }
+
+  const points = 160; // how many text copies
+
+  for (let i = 0; i < points; i++) {
+    const t = (i / points) * Math.PI * 2;
+    const p = heart(t);
+
+    const span = document.createElement("div");
+    span.className = "word";
+    span.textContent = text;
+
+    // Scale and position
+    const scale = 12;
+    span.style.left = p.x * scale + "px";
+    span.style.top = -p.y * scale + "px";
+
+    wrapper.appendChild(span);
+  }
+</script>
+
+</body>
+</html>
